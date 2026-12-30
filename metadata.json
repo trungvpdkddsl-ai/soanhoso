@@ -1,0 +1,6 @@
+{
+  "name": "Hồ Sơ Đất Đai",
+  "description": "Ứng dụng phân tích file Word (.doc, .docx) và soạn thảo thủ tục hành chính về đất đai chuẩn thể thức Nghị định 30/2020/NĐ-CP và Luật Đất đai 2024.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
