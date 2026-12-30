@@ -58,8 +58,8 @@ import {
 import { toTitleCaseVN } from './utils/vietnamese';
 
 const DATA_STORAGE_KEY = 'hosodatdai_form_v3';
-const TEMPLATES_STORAGE_KEY = 'hosodatdai_templates_v12';
-const PREV_TEMPLATES_STORAGE_KEY = 'hosodatdai_templates_v11';
+const TEMPLATES_STORAGE_KEY = 'hosodatdai_templates_v13';
+const PREV_TEMPLATES_STORAGE_KEY = 'hosodatdai_templates_v12';
 const DRIVE_AUTOSYNC_KEY = 'hosodatdai_drive_autosync';
 
 function loadSavedForm(): ProcedureFormData {
@@ -110,14 +110,26 @@ function loadSavedTemplates(): DocTemplateDef[] {
   try {
     const raw = localStorage.getItem(TEMPLATES_STORAGE_KEY);
     if (!raw) {
-      // One-time upgrade from v11: refresh thừa kế agreement & exemption templates with co-heir relationships
+      // One-time upgrade from v12: sync default signing dates across all declarations & applications
       const prevRaw = localStorage.getItem(PREV_TEMPLATES_STORAGE_KEY);
       if (prevRaw) {
         const prevParsed = JSON.parse(prevRaw) as DocTemplateDef[];
         if (Array.isArray(prevParsed) && prevParsed.length > 0) {
           const refreshIds = new Set([
-            'tk-01-khai-nhan',
+            'cn-02-bien-dong',
+            'cn-03-lptb',
+            'cn-04-tncn',
+            'cn-06-pnn',
+            'tk-02-bien-dong',
+            'tk-03-lptb',
+            'tk-04-tncn',
+            'tk-06-pnn',
             'tk-07-mien-giam',
+            'tc-02-bien-dong',
+            'tc-03-lptb',
+            'tc-04-tncn',
+            'tc-06-pnn',
+            'tc-07-mien-giam',
           ]);
           const defaultsMap = new Map(DEFAULT_TEMPLATES.map((d) => [d.id, d]));
           const upgraded = prevParsed.map((t) =>

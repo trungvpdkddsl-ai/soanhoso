@@ -1328,7 +1328,7 @@ export const FormSidebar: React.FC<FormSidebarProps> = ({
                 <div className="grid grid-cols-2 gap-2">
                   <label className="space-y-0.5">
                     <span className="text-[11px] font-medium text-[#475569]">
-                      Ngày lập tờ khai thuế
+                      Ngày lập tờ khai thuế (để trống = trùng ngày VB)
                     </span>
                     <input
                       type="date"
